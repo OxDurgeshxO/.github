@@ -11,7 +11,7 @@ This document outlines project leadership, architectural ownership, technical de
 | **Lead Architect / Maintainer** | Technical vision, architectural approvals, release management, final sign-off on breaking changes. | Durgesh Dutt Sinha (`@OxDurgeshxO`) |
 | **Domain Leads** | Subsystem stewardship (CV/ML, Backend API, Realtime/Systems, Frontend UX). | Designated CODEOWNERS |
 | **Contributors** | Feature implementation, test authoring, documentation, issue triaging. | Open source & internal collaborators |
-| **Automated Agents** | Linting, dependency audits, security scanning, CI validation, benchmark tracking. | GitHub Actions, Antigravity CI |
+| **Automated Agents** | Linting, dependency audits, security scanning, CI validation, benchmark tracking. | GitHub Actions |
 
 ---
 

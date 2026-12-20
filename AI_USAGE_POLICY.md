@@ -17,7 +17,7 @@ This document defines mandatory guidelines for the use of Artificial Intelligenc
 
 | Category | Approved Runtimes / Models | Usage Context |
 |---|---|---|
-| **Development Agents** | Google Antigravity, Claude Code, Cursor, GitHub Copilot | Code authoring, refactoring, test generation, documentation |
+| **Development Agents** | Maintainer-approved coding assistants | Code authoring, refactoring, test generation, documentation |
 | **Inference APIs** | Google Gemini (Gemini 2.5/3.8 Pro & Flash), OpenAI (GPT-4o), Anthropic (Claude 3.7 Sonnet) | Backend features, coaching agents, summarization |
 | **Local / Edge Inference** | ONNX Runtime, MediaPipe, Ollama, vLLM | Real-time computer vision, local offline development, cost reduction |
 | **Orchestration & Eval** | LangGraph, LangChain Core, Promptfoo | Deterministic agent state machines, prompt evaluation pipelines |
