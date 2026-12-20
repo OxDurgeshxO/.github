@@ -1,0 +1,123 @@
+name: Reusable Shared Checks
+
+# Fails on: any detected secret, any high or critical dependency advisory.
+# Report only: Knip (unused code) and Pyright (Python types).
+
+on:
+  workflow_call:
+    inputs:
+      stack:
+        description: "Project type (node | python)"
+        required: true
+        type: string
+      package-manager:
+        description: "Package manager for node projects (pnpm | npm)"
+        required: false
+        default: "npm"
+        type: string
+      node-version:
+        description: "Node.js version"
+        required: false
+        default: "22"
+        type: string
+      python-version:
+        description: "Python version"
+        required: false
+        default: "3.12"
+        type: string
+      working-directory:
+        description: "Directory holding the lockfile or requirements.txt"
+        required: false
+        default: "."
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  secrets:
+    name: Secret scan
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Install Gitleaks
+        env:
+          VERSION: "8.30.1"
+          SHA256: "551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb"
+        run: |
+          curl -fsSL --retry 3 -o "$RUNNER_TEMP/gitleaks.tgz" "https://github.com/gitleaks/gitleaks/releases/download/v${VERSION}/gitleaks_${VERSION}_linux_x64.tar.gz"
+          echo "${SHA256}  $RUNNER_TEMP/gitleaks.tgz" | sha256sum -c -
+          tar -xzf "$RUNNER_TEMP/gitleaks.tgz" -C "$RUNNER_TEMP" gitleaks
+      - name: Scan full history
+        run: '"$RUNNER_TEMP/gitleaks" git . --redact --no-banner --exit-code 1'
+
+  node:
+    name: Dependencies and unused code
+    if: inputs.stack == 'node'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: ${{ inputs.working-directory }}
+    env:
+      PM: ${{ inputs.package-manager }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+        if: inputs.package-manager == 'pnpm'
+        with:
+          run_install: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: ${{ inputs.node-version }}
+      - name: Dependency audit (high and critical fail)
+        run: |
+          if [ "$PM" = "pnpm" ]; then pnpm audit --audit-level=high; else npm audit --audit-level=high --package-lock-only; fi
+      - name: Install without scripts
+        if: ${{ !cancelled() }}
+        run: |
+          if [ "$PM" = "pnpm" ]; then pnpm install --frozen-lockfile --ignore-scripts; else npm ci --ignore-scripts; fi
+      - name: Unused code report (never fails)
+        if: ${{ !cancelled() }}
+        run: |
+          npx --yes knip@6.56.2 --no-progress --no-exit-code > "$RUNNER_TEMP/knip.txt" 2>&1 || true
+          { echo "### Unused code (report only)"; echo '```'; head -c 60000 "$RUNNER_TEMP/knip.txt"; echo; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+
+  python:
+    name: Dependencies and types
+    if: inputs.stack == 'python'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: ${{ inputs.working-directory }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Dependency audit (high and critical fail)
+        uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
+        with:
+          scan-type: fs
+          scan-ref: ${{ inputs.working-directory }}
+          scanners: vuln
+          severity: HIGH,CRITICAL
+          exit-code: "1"
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        if: ${{ !cancelled() }}
+        with:
+          python-version: ${{ inputs.python-version }}
+      - name: Type report (never fails)
+        if: ${{ !cancelled() }}
+        run: |
+          python -m venv "$RUNNER_TEMP/venv"
+          . "$RUNNER_TEMP/venv/bin/activate"
+          pip install -q -r requirements.txt pyright==1.1.414 || true
+          pyright > "$RUNNER_TEMP/pyright.txt" 2>&1 || true
+          { echo "### Python types (report only)"; echo '```'; head -c 60000 "$RUNNER_TEMP/pyright.txt"; echo; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
