@@ -1,13 +1,14 @@
 name: Reusable Shared Checks
 
-# Fails on: any detected secret, any high or critical dependency advisory.
-# Report only: Knip (unused code) and Pyright (Python types).
+# Fails on: any detected secret, any high or critical dependency advisory,
+# broken workflow syntax.
+# Report only: Knip (unused code) and Pyright (Python types), zizmor.
 
 on:
   workflow_call:
     inputs:
       stack:
-        description: "Project type (node | python)"
+        description: "Project type (node | python | none)"
         required: true
         type: string
       package-manager:
@@ -121,3 +122,21 @@ jobs:
           pip install -q -r requirements.txt pyright==1.1.414 || true
           pyright > "$RUNNER_TEMP/pyright.txt" 2>&1 || true
           { echo "### Python types (report only)"; echo '```'; head -c 60000 "$RUNNER_TEMP/pyright.txt"; echo; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+
+  workflows:
+    name: Workflow lint
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      # Blocks on broken workflow syntax.
+      - name: actionlint
+        run: docker run --rm -v "$PWD:/repo" -w /repo rhysd/actionlint:1.7.12@sha256:b1934ee5f1c509618f2508e6eb47ee0d3520686341fec936f3b79331f9315667 -color -shellcheck= -pyflakes=
+
+      # Report only: remove continue-on-error once the existing actions are pinned.
+      - name: zizmor
+        continue-on-error: true
+        run: pipx run zizmor==1.33.1 --offline .github/workflows
