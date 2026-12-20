@@ -31,6 +31,7 @@ Repositories across the organization invoke these centralized workflows via GitH
 | Reusable Workflow | Purpose & Capabilities |
 |---|---|
 | **[`reusable-ci.yml`](./.github/workflows/reusable-ci.yml)** | Matrix Node/TypeScript installs, frozen lockfile, linting, typechecking, tests, and build. |
+| **[`reusable-checks.yml`](./.github/workflows/reusable-checks.yml)** | Secret scan and dependency audit that fail the build, plus unused-code and Python type reports. |
 | **[`reusable-security.yml`](./.github/workflows/reusable-security.yml)** | Dependency audit, CodeQL static analysis, and Gitleaks secret scanning. |
 | **[`reusable-release.yml`](./.github/workflows/reusable-release.yml)** | Changesets versioning, automated Version PRs, GitHub Releases, and npm publishing. |
 | **[`reusable-docker.yml`](./.github/workflows/reusable-docker.yml)** | Multi-platform Docker builds, Trivy vulnerability scanning, and GHCR registry publishing. |
