@@ -50,7 +50,9 @@ jobs:
         run: pnpm run build --if-present || npm run build --if-present
 
       - name: Execute Benchmark Suite
-        run: ${{ inputs.benchmark-command }}
+        run: bash -c "$INPUTS_BENCHMARK_COMMAND"
+        env:
+          INPUTS_BENCHMARK_COMMAND: ${{ inputs.benchmark-command }}
 
       - name: Archive Benchmark Artifacts
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2

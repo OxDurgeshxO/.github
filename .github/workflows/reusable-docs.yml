@@ -44,8 +44,10 @@ jobs:
 
       - name: Build Docs Site (if script configured)
         run: |
-          if npm run | grep -q "${{ inputs.build-script }}"; then
-            npm run ${{ inputs.build-script }}
+          if npm run | grep -q "${INPUTS_BUILD_SCRIPT}"; then
+            npm run ${INPUTS_BUILD_SCRIPT}
           else
             echo "No doc site build script configured, validation passed."
           fi
+        env:
+          INPUTS_BUILD_SCRIPT: ${{ inputs.build-script }}

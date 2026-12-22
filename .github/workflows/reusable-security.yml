@@ -47,11 +47,14 @@ jobs:
 
       - name: Run Package Audit
         run: |
-          if [ "${{ inputs.package-manager }}" = "pnpm" ]; then
-            pnpm audit --audit-level=${{ inputs.audit-level }}
+          if [ "${INPUTS_PACKAGE_MANAGER}" = "pnpm" ]; then
+            pnpm audit --audit-level=${INPUTS_AUDIT_LEVEL}
           else
-            npm audit --audit-level=${{ inputs.audit-level }}
+            npm audit --audit-level=${INPUTS_AUDIT_LEVEL}
           fi
+        env:
+          INPUTS_PACKAGE_MANAGER: ${{ inputs.package-manager }}
+          INPUTS_AUDIT_LEVEL: ${{ inputs.audit-level }}
 
       - name: Secret Scan with Gitleaks
         if: ${{ !cancelled() }}

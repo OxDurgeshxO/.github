@@ -43,24 +43,30 @@ jobs:
 
       - name: Install Dependencies
         run: |
-          if [ "${{ inputs.package-manager }}" = "pnpm" ]; then
+          if [ "${INPUTS_PACKAGE_MANAGER}" = "pnpm" ]; then
             pnpm install --frozen-lockfile
           else
             npm ci
           fi
+        env:
+          INPUTS_PACKAGE_MANAGER: ${{ inputs.package-manager }}
 
       - name: Typecheck
         run: |
-          if [ "${{ inputs.package-manager }}" = "pnpm" ]; then
+          if [ "${INPUTS_PACKAGE_MANAGER}" = "pnpm" ]; then
             pnpm exec tsc --noEmit
           else
             npx tsc --noEmit
           fi
+        env:
+          INPUTS_PACKAGE_MANAGER: ${{ inputs.package-manager }}
 
       - name: Test
         run: |
-          if [ "${{ inputs.package-manager }}" = "pnpm" ]; then
+          if [ "${INPUTS_PACKAGE_MANAGER}" = "pnpm" ]; then
             pnpm test
           else
             npm test
           fi
+        env:
+          INPUTS_PACKAGE_MANAGER: ${{ inputs.package-manager }}

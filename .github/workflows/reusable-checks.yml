@@ -1,8 +1,8 @@
 name: Reusable Shared Checks
 
 # Fails on: any detected secret, any high or critical dependency advisory,
-# broken workflow syntax.
-# Report only: Knip (unused code) and Pyright (Python types), zizmor.
+# broken workflow syntax, high-severity workflow security findings (zizmor).
+# Report only: Knip (unused code) and Pyright (Python types).
 
 on:
   workflow_call:
@@ -136,7 +136,6 @@ jobs:
       - name: actionlint
         run: docker run --rm -v "$PWD:/repo" -w /repo rhysd/actionlint:1.7.12@sha256:b1934ee5f1c509618f2508e6eb47ee0d3520686341fec936f3b79331f9315667 -color -shellcheck= -pyflakes=
 
-      # Report only: remove continue-on-error once the existing actions are pinned.
+      # Blocks on high-severity findings, such as actions not pinned to a commit.
       - name: zizmor
-        continue-on-error: true
-        run: pipx run zizmor==1.33.1 --offline .github/workflows
+        run: pipx run zizmor==1.33.1 --offline --min-severity high .github/workflows
