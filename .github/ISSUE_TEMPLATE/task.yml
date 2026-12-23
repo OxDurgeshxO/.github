@@ -1,7 +1,6 @@
 name: Engineering Task
 description: Track an engineering chore, refactor, technical debt item, or infrastructure task
 title: "[TASK]: "
-labels: ["task", "engineering"]
 body:
   - type: markdown
     attributes:

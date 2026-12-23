@@ -1,7 +1,7 @@
 name: Feature Request
 description: Propose a new feature, enhancement, or capability
 title: "[FEAT]: "
-labels: ["enhancement", "feature", "triage"]
+labels: ["enhancement"]
 body:
   - type: markdown
     attributes:
