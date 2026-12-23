@@ -1,19 +1,11 @@
 # Security Policy
 
-## Supported Versions
-Security updates are actively applied to the latest release on the `main` branch across all maintained repositories.
+Only the latest code on `main` gets security fixes.
 
-| Version / Branch | Supported          |
-| ---------------- | ------------------ |
-| `main`           | :white_check_mark: |
-| < 1.0.0          | :x:                |
+## Reporting a vulnerability
 
-## Reporting a Vulnerability
+Please do not open a public issue. On the affected repository, go to **Security → Report a vulnerability** to send a private report.
 
-We take the security of our open-source software and services seriously. If you believe you have discovered a vulnerability, please report it responsibly:
+Include the steps to reproduce it, the affected files or URLs, and what an attacker could do.
 
-1. **Do not create public issues**: Please do not file public GitHub issues for security vulnerabilities.
-2. **Private Advisory**: Use the **Security Advisories** tab on the affected repository (`Security -> Report a vulnerability`) or email contact@durgeshdsinha.com.
-3. **Details**: Include steps to reproduce, affected files or endpoints, and potential impact.
-
-We strive to acknowledge receipt within 24 hours and provide an remediation timeline promptly.
+These are personal projects with one maintainer, so there is no guaranteed response time.

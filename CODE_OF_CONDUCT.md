@@ -1,14 +1,5 @@
-# Contributor Covenant Code of Conduct
+# Code of Conduct
 
-## Our Pledge
-We as members, contributors, and leaders pledge to make participation in our community a harassment-free experience for everyone, regardless of age, body size, visible or invisible disability, ethnicity, sex characteristics, gender identity and expression, level of experience, education, socio-economic status, nationality, personal appearance, race, caste, color, religion, or sexual identity and orientation.
+Be kind and respectful. Harassment, insults and discrimination are not welcome in issues, pull requests or discussions.
 
-## Our Standards
-Examples of behavior that contributes to a positive environment:
-* Demonstrating empathy and kindness toward other people
-* Being respectful of differing opinions, viewpoints, and experiences
-* Giving and gracefully accepting constructive feedback
-* Accepting responsibility and apologizing to those affected by our mistakes
-
-## Enforcement
-Instances of abusive, harassing, or otherwise unacceptable behavior may be reported to the repository maintainer. All complaints will be reviewed and investigated promptly and fairly.
+To report a problem, use GitHub's **Report content** option, or contact the maintainer, [@OxDurgeshxO](https://github.com/OxDurgeshxO). Comments that break these rules may be removed and their authors blocked.
