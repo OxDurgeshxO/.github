@@ -8,7 +8,7 @@
 ---
 
 ## 1. Scope & Test Objectives
-Define what is being tested and the quality goals (e.g. 100% RESP2 conformance, zero pose jitter at 30fps, 85%+ branch coverage).
+Define what is being tested and the quality goals (e.g. every command in the README works).
 
 ### In Scope
 - [Feature 1]
@@ -24,10 +24,10 @@ Define what is being tested and the quality goals (e.g. 100% RESP2 conformance, 
 
 | Test Level | Harness / Framework | Target Coverage | Execution Frequency |
 |---|---|---|---|
-| **Unit Tests** | Vitest / Node Test Runner | >=85% logic | Every PR / commit |
+| **Unit Tests** | Vitest / Node Test Runner | [Target] | Every PR / commit |
 | **Integration Tests** | Supertest / Vitest / Testcontainers | All API & DB flows | Every PR / commit |
-| **Fuzz / Property Tests** | fast-check | 100,000 runs | CI nightly / PR gate |
-| **Performance Benchmarks** | Custom benchmark suites | Regression < 5% | Release candidate |
+| **Fuzz / Property Tests** | fast-check | [Target] | CI nightly / PR gate |
+| **Performance Benchmarks** | Custom benchmark suites | [Target] | Release candidate |
 | **E2E Smoke Tests** | Playwright | Core user journey | Pre-merge & deploy |
 
 ---
@@ -53,6 +53,6 @@ Define what is being tested and the quality goals (e.g. 100% RESP2 conformance, 
 
 ## 4. Acceptance Criteria & Pass/Fail Gates
 - [ ] 100% of automated tests pass in CI.
-- [ ] Code coverage thresholds verified (70% global, 85% core).
+- [ ] Coverage target above is met, if one was set.
 - [ ] Zero high/critical security vulnerabilities.
 - [ ] Sign-off from CODEOWNERS.

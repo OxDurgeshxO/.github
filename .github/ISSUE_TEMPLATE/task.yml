@@ -49,7 +49,7 @@ body:
       value: |
         - [ ] All unit, integration, and regression tests pass
         - [ ] Strict type checking passes with 0 errors
-        - [ ] Code coverage meets repository minimums (>=70% total, >=85% core logic)
+        - [ ] A test covers any changed behavior
         - [ ] Linter and formatter pass cleanly
         - [ ] Documentation and architectural records updated
         - [ ] No secret or credential leaked

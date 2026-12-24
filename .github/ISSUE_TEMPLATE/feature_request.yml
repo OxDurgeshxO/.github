@@ -36,7 +36,7 @@ body:
       description: What conditions must be satisfied for this feature to be marked complete?
       placeholder: |
         - [ ] Criterion 1: User can configure X via environment variable
-        - [ ] Criterion 2: Test coverage added with >=85% branch coverage
+        - [ ] Criterion 2: A test covers the new behavior
         - [ ] Criterion 3: Documentation updated in docs/
     validations:
       required: true

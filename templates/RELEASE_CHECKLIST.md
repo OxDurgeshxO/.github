@@ -24,8 +24,8 @@ Use this checklist prior to cutting and deploying any major or minor release.
 - [ ] GitHub Actions CI workflow passed on all matrix jobs (100% pass rate).
 - [ ] Security audit passes with zero critical or high vulnerabilities (`pnpm audit --audit-level=high`).
 - [ ] CodeQL SAST workflow passed with zero alerts.
-- [ ] Test coverage meets the organization threshold (>=70% overall, >=85% core logic).
-- [ ] Benchmark regression analysis shows <5% deviation from previous release baseline.
+- [ ] New and changed behavior has tests.
+- [ ] Benchmarks, if the project has any, were compared with the previous release.
 
 ---
 
